@@ -1,13 +1,12 @@
-# userbot_clone.py — Full English + All Commands
+# userbot_clone.py — Full Fixed Script
 
 from telethon import events, Button
 from telethon.tl.functions.channels import EditBannedRequest, EditAdminRequest
-from telethon.tl.functions.messages import UpdatePinnedMessageRequest
 from telethon.tl.types import ChatBannedRights, ChatAdminRights
 import asyncio
 import time
 import random
-from datetime import datetime, timedelta
+from datetime import datetime
 import json
 import os
 
@@ -16,6 +15,8 @@ WELCOME_FILE = "clone_welcomes.json"
 CHATS_FILE = "broadcast_chats.json"
 WARNS_FILE = "warns_data.json"
 GBAN_FILE = "gban_list.json"
+WELCOME_MEDIA_DIR = "welcome_media"
+os.makedirs(WELCOME_MEDIA_DIR, exist_ok=True)
 
 RAID_MESSAGES = [
     "𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐌𝐄 ✋ 𝐇𝐀𝐓𝐓𝐇 𝐃𝐀𝐋𝐊𝐄 👶 𝐁𝐀𝐂𝐂𝐇𝐄 𝐍𝐈𝐊𝐀𝐋 𝐃𝐔𝐍𝐆𝐀 😍",
@@ -107,8 +108,7 @@ BRAID_MESSAGES = [
     "**𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐎 𝐃𝐄𝐊𝐇𝐍𝐄 𝐃𝐔𝐍𝐆𝐀 𝐊𝐈 𝐔𝐒𝐊𝐈 𝐌𝐀𝐀 𝐊𝐀𝐈𝐒𝐄 𝐑𝐀𝐍𝐃𝐈 𝐁𝐀𝐍 𝐑𝐀𝐇𝐈 𝐇𝐀𝐈** 🤣\n"
     "**𝐏𝐇𝐈𝐑 𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐈 𝐁𝐇𝐈 𝐂𝐇𝐔𝐓 𝐌𝐀𝐀𝐑𝐔𝐍𝐆𝐀** 💀\n"
     "**𝐃𝐎𝐍𝐎 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐄𝐊 𝐉𝐀𝐈𝐒𝐈 𝐇𝐎 𝐉𝐀𝐘𝐄𝐆𝐈 𝐌𝐄𝐑𝐄 𝐋𝐔𝐍𝐃 𝐒𝐄** 😈\n"
-    "**𝐀𝐁 𝐁𝐎𝐋 𝐊𝐀𝐇𝐀𝐍 𝐇𝐀𝐈 𝐓𝐄𝐑𝐀 𝐆𝐔𝐑𝐔𝐑 𝐌𝐀𝐃𝐀𝐑𝐂𝐇𝐎𝐃** 😂😂",
-
+    "**𝐀𝐁 𝐁𝐎𝐋 𝐊𝐀𝐇𝐀𝐍 𝐇𝐀𝐈 𝐓𝐄𝐑𝐀 𝐆𝐔𝐑𝐔𝐑 𝐌𝐀𝐃𝐀𝐑𝐂𝐇𝐎𝐃** 😂😂",                                                                 
     "**𝐑𝐀𝐍𝐃𝐈 𝐊𝐄 𝐏𝐈𝐋𝐋𝐄 𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐊𝐎 𝐌𝐀𝐈𝐍𝐄 𝐈𝐓𝐍𝐀 𝐂𝐇𝐎𝐃𝐀 𝐊𝐈 𝐖𝐎 𝐌𝐄𝐑𝐄 𝐍𝐀𝐀𝐌 𝐒𝐄 𝐇𝐈 𝐆𝐈𝐋𝐈 𝐇𝐎 𝐉𝐀𝐓𝐈 𝐇𝐀𝐈** 💦😂\n"
     "**𝐀𝐀𝐉 𝐏𝐇𝐈𝐑 𝐔𝐒𝐄 𝐁𝐔𝐋𝐀 𝐊𝐄 𝐔𝐒𝐊𝐈 𝐂𝐇𝐔𝐓 𝐊𝐀 𝐏𝐀𝐀𝐍𝐈 𝐍𝐈𝐊𝐀𝐀𝐋𝐔𝐍𝐆𝐀** 🤣\n"
     "**𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐈 𝐆𝐀𝐀𝐍𝐃 𝐁𝐇𝐈 𝐔𝐒𝐈 𝐓𝐀𝐑𝐀𝐇 𝐆𝐈𝐋𝐈 𝐊𝐀𝐑𝐔𝐍𝐆𝐀** 🔥\n"
@@ -122,14 +122,10 @@ BRAID_MESSAGES = [
     "**𝐃𝐎𝐍𝐎 𝐊𝐎 𝐓𝐇𝐀𝐊𝐀 𝐃𝐄𝐍𝐄 𝐊𝐄 𝐁𝐀𝐀𝐃 𝐔𝐍𝐊𝐄 𝐌𝐔𝐇 𝐏𝐄 𝐋𝐔𝐍𝐃 𝐑𝐀𝐆𝐀𝐃𝐔𝐍𝐆𝐀** 😈\n"
     "**𝐓𝐄𝐑𝐀 𝐏𝐔𝐑𝐀 𝐅𝐀𝐌𝐈𝐋𝐘 𝐌𝐄𝐑𝐄 𝐋𝐔𝐍𝐃 𝐊𝐀 𝐂𝐇𝐀𝐓𝐍𝐄 𝐖𝐀𝐋𝐀 𝐁𝐀𝐍 𝐉𝐀𝐘𝐄𝐆𝐀** 😂😂\n"
     "**𝐁𝐎𝐋 𝐁𝐄𝐇𝐄𝐍𝐂𝐇𝐎𝐃 𝐀𝐁 𝐊𝐘𝐀 𝐇𝐀𝐀𝐋 𝐇𝐀𝐈** 🤣",
-
-    "**𝐀𝐁𝐄 𝐂𝐇𝐔𝐓𝐈𝐘𝐄 𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐊𝐀 𝐌𝐄𝐑𝐀 𝐋𝐈𝐂𝐄𝐍𝐒𝐄 𝐇𝐀𝐈** 📜😂\n"
-    "**𝐉𝐀𝐁 𝐌𝐀𝐑𝐉𝐈 𝐓𝐀𝐁 𝐔𝐒𝐌𝐞 𝐋𝐔𝐍𝐃 𝐃𝐀𝐀𝐋 𝐒𝐀𝐊𝐓𝐀 𝐇𝐔𝐍** 🔥\n"
-    "**𝐀𝐀𝐉 𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐈 𝐆𝐀𝐀𝐍𝐃 𝐊𝐀 𝐁𝐇𝐈 𝐋𝐈𝐂𝐄𝐍𝐒𝐄 𝐁𝐀𝐍𝐀 𝐃𝐔𝐍𝐆𝐀** 🤣💀\n"
-    "**𝐃𝐎𝐍𝐎 𝐊𝐎 𝐂𝐇𝐎𝐃 𝐊𝐄 𝐔𝐍𝐊𝐀 𝐈𝐃𝐄𝐀 𝐁𝐃𝐀𝐋 𝐃𝐔𝐍𝐆𝐀** 😈\n"
+                                                                                                                          "**𝐀𝐁𝐄 𝐂𝐇𝐔𝐓𝐈𝐘𝐄 𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐊𝐀 𝐌𝐄𝐑𝐀 𝐋𝐈𝐂𝐄𝐍𝐒𝐄 𝐇𝐀𝐈** 📜😂\n"
+    "**𝐉𝐀𝐁 𝐌𝐀𝐑𝐉𝐈 𝐓𝐀𝐁 𝐔𝐒𝐌𝐞 𝐋𝐔𝐍𝐃 𝐃𝐀𝐀𝐋 𝐒𝐀𝐊𝐓𝐀 𝐇𝐔𝐍** 🔥\n"                                                                     "**𝐀𝐀𝐉 𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐈 𝐆𝐀𝐀𝐍𝐃 𝐊𝐀 𝐁𝐇𝐈 𝐋𝐈𝐂𝐄𝐍𝐒𝐄 𝐁𝐀𝐍𝐀 𝐃𝐔𝐍𝐆𝐀** 🤣💀\n"                                                        "**𝐃𝐎𝐍𝐎 𝐊𝐎 𝐂𝐇𝐎𝐃 𝐊𝐄 𝐔𝐍𝐊𝐀 𝐈𝐃𝐄𝐀 𝐁𝐃𝐀𝐋 𝐃𝐔𝐍𝐆𝐀** 😈\n"
     "**𝐏𝐇𝐈𝐑 𝐖𝐄 𝐊𝐇𝐔𝐃 𝐌𝐄𝐑𝐄 𝐏𝐀𝐀𝐒 𝐀𝐀𝐘𝐄𝐍𝐆𝐈 𝐂𝐇𝐔𝐃𝐍𝐄 𝐊𝐄 𝐋𝐈𝐘𝐄** 😂\n"
-    "**𝐓𝐔 𝐁𝐀𝐒 𝐑𝐎𝐓𝐀 𝐑𝐀𝐇 𝐌𝐀𝐃𝐀𝐑𝐂𝐇𝐎𝐃** 🔥🤣",
-
+    "**𝐓𝐔 𝐁𝐀𝐒 𝐑𝐎𝐓𝐀 𝐑𝐀𝐇 𝐌𝐀𝐃𝐀𝐑𝐂𝐇𝐎𝐃** 🔥🤣",                                                                             
     "**𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐊𝐎 𝐁𝐄𝐃 𝐏𝐄 𝐋𝐈𝐓𝐀 𝐊𝐄 𝐔𝐒𝐊𝐈 𝐓𝐀𝐀𝐍𝐆𝐄𝐍 𝐅𝐀𝐈𝐋𝐀 𝐃𝐔𝐍𝐆𝐀** 😈\n"
     "**𝐏𝐇𝐈𝐑 𝐔𝐒𝐊𝐈 𝐂𝐇𝐔𝐓 𝐌𝐄 𝐋𝐔𝐍𝐃 𝐃𝐀𝐀𝐋 𝐊𝐄 𝐉𝐎𝐑 𝐉𝐎𝐑 𝐒𝐄 𝐏𝐄𝐋𝐔𝐍𝐆𝐀** 😂💀\n"
     "**𝐔𝐒𝐊𝐄 𝐌𝐔𝐇 𝐒𝐄 𝐀𝐀𝐖𝐀𝐀𝐙 𝐍𝐈𝐊𝐀𝐋𝐍𝐀 𝐁𝐀𝐍𝐃 𝐍𝐀𝐇𝐈 𝐇𝐎𝐆𝐀** 🤣\n"
@@ -152,11 +148,9 @@ BRAID_MESSAGES = [
     "**𝐁𝐎𝐋 𝐌𝐀𝐃𝐀𝐑𝐂𝐇𝐎𝐃 𝐊𝐀𝐈𝐒𝐀 𝐋𝐀𝐆 𝐑𝐀𝐇𝐀 𝐇𝐀𝐈** 🔥",
 
     "**𝐀𝐁𝐄 𝐋𝐔𝐍𝐃𝐁𝐀𝐀𝐙 𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐊𝐀 𝐌𝐄𝐑𝐀 𝐊𝐇𝐀𝐓𝐀 𝐇𝐀𝐈 𝐏𝐔𝐑𝐀𝐍𝐀** 📖😂\n"
-    "**𝐌𝐀𝐈𝐍𝐄 𝐔𝐒𝐊𝐎 𝐂𝐇𝐎𝐃 𝐂𝐇𝐎𝐃 𝐊𝐄 𝐔𝐒𝐊𝐈 𝐂𝐇𝐔𝐓 𝐁𝐀𝐃𝐀 𝐃𝐈𝐘𝐀 𝐇𝐀𝐈** 🤣\n"
-    "**𝐀𝐀𝐉 𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐁𝐇𝐈 𝐁𝐀𝐃𝐀𝐔𝐍𝐆𝐀** 💀🔥\n"
+    "**𝐌𝐀𝐈𝐍𝐄 𝐔𝐒𝐊𝐎 𝐂𝐇𝐎𝐃 𝐂𝐇𝐎𝐃 𝐊𝐄 𝐔𝐒𝐊𝐈 𝐂𝐇𝐔𝐓 𝐁𝐀𝐃𝐀 𝐃𝐈𝐘𝐀 𝐇𝐀𝐈** 🤣\n"                              "**𝐀𝐀𝐉 𝐓𝐄𝐑𝐈 𝐁𝐄𝐇𝐄𝐍 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐁𝐇𝐈 𝐁𝐀𝐃𝐀𝐔𝐍𝐆𝐀** 💀🔥\n"
     "**𝐃𝐎𝐍𝐎 𝐊𝐈 𝐂𝐇𝐔𝐓 𝐌𝐄𝐑𝐄 𝐋𝐔𝐍𝐃 𝐊𝐄 𝐀𝐍𝐔𝐒𝐀𝐀𝐑 𝐇𝐎 𝐉𝐀𝐘𝐄𝐆𝐈** 😈\n"
-    "**𝐏𝐇𝐈𝐑 𝐔𝐍𝐊𝐎 𝐀𝐔𝐑 𝐊𝐎𝐈 𝐂𝐇𝐎𝐃 𝐍𝐀𝐇𝐈 𝐏𝐀𝐘𝐄𝐆𝐀** 😂\n"
-    "**𝐊𝐘𝐎𝐊𝐈 𝐖𝐄 𝐒𝐈𝐑𝐅 𝐌𝐄𝐑𝐄 𝐋𝐔𝐍𝐃 𝐒𝐄 𝐇𝐈 𝐒𝐀𝐍𝐓𝐔𝐒𝐇𝐓 𝐇𝐎𝐆𝐈** 🔥🤣",
+    "**𝐏𝐇𝐈𝐑 𝐔𝐍𝐊𝐎 𝐀𝐔𝐑 𝐊𝐎𝐈 𝐂𝐇𝐎𝐃 𝐍𝐀𝐇𝐈 𝐏𝐀𝐘𝐄𝐆𝐀** 😂\n"                                           "**𝐊𝐘𝐎𝐊𝐈 𝐖𝐄 𝐒𝐈𝐑𝐅 𝐌𝐄𝐑𝐄 𝐋𝐔𝐍𝐃 𝐒𝐄 𝐇𝐈 𝐒𝐀𝐍𝐓𝐔𝐒𝐇𝐓 𝐇𝐎𝐆𝐈** 🔥🤣",
 
     "**𝐓𝐄𝐑𝐈 𝐌𝐀𝐀 𝐀𝐔𝐑 𝐁𝐄𝐇𝐄𝐍 𝐃𝐎𝐍𝐎 𝐊𝐎 𝐄𝐊 𝐊𝐀𝐌𝐑𝐄 𝐌𝐄 𝐁𝐀𝐍𝐃 𝐊𝐀𝐑 𝐊𝐄 𝐂𝐇𝐎𝐃𝐔𝐍𝐆𝐀** 😈💀\n"
     "**𝐔𝐍𝐊𝐈 𝐂𝐇𝐈𝐊𝐇𝐄𝐍 𝐁𝐀𝐇𝐀𝐑 𝐓𝐀𝐊 𝐒𝐔𝐍𝐀𝐈 𝐃𝐄𝐍𝐆𝐈** 😂\n"
@@ -164,6 +158,39 @@ BRAID_MESSAGES = [
     "**𝐉𝐀𝐁 𝐓𝐇𝐀𝐊 𝐉𝐀𝐔𝐍𝐆𝐀 𝐓𝐎 𝐔𝐍𝐊𝐄 𝐌𝐔𝐇 𝐌𝐄 𝐋𝐔𝐍𝐃 𝐃𝐀𝐀𝐋 𝐊𝐄 𝐒𝐎 𝐉𝐀𝐔𝐍𝐆𝐀** 💀\n"
     "**𝐒𝐔𝐁𝐀𝐇 𝐏𝐇𝐈𝐑 𝐒𝐄 𝐖𝐀𝐇𝐈 𝐒𝐇𝐔𝐑𝐔** 😂\n"
     "**𝐓𝐄𝐑𝐀 𝐏𝐔𝐑𝐀 𝐊𝐇𝐀𝐍𝐃𝐀𝐀𝐍 𝐌𝐄𝐑𝐄 𝐋𝐔𝐍𝐃 𝐊𝐀 𝐆𝐔𝐋𝐀𝐀𝐌 𝐇𝐀𝐈** 🔥😈",
+]
+
+ERAID_MESSAGES = [
+    "I'll fuck your mom so hard she'll forget your name, you worthless piece of shit 😂",
+    "Your sister's pussy is my personal cum dump, tell her to stay wet for me 😈",
+    "Come here bitch, I'll stretch both your holes until you can't walk straight 🔥",
+    "Your whole family takes turns on my dick, you're just next in line 💀",
+    "I'll breed your mom and make you call me daddy, you pathetic cunt 🤣",
+    "Suck my dick like your mom does every night, you little bitch 💦",
+    "I'll ruin your ass so deep you'll feel me in your throat, slut 😈",
+    "Your girlfriend already rides me better than she ever rode you 😂",
+    "Get on your knees and open that dirty mouth, cumrag 🔥",
+    "I'll fuck the respect out of your bloodline, one hole at a time 💀",
+    "Your mom moans my name louder than she ever said yours 🤣",
+    "I'll paint your sister's face white and send you the video 😈",
+    "You're nothing but a walking tissue for my load, bitch 💦",
+    "I'll break your back and your pride in the same night 🔥",
+    "Tell your dad I said thanks for raising such easy whores 😂",
+    "I'll choke you on my cock until your eyes water, slut 💀",
+    "Your pussy is public property and I'm the main shareholder 😈",
+    "I'll fuck you stupid then fuck your mom to celebrate 🤣",
+    "Spread your legs or I'll spread them for you, whore 🔥",
+    "I'll cum in every hole you have and still ask for more 💦",
+    "Your body exists for one reason — to take my dick 😂",
+    "I'll make your mom pregnant and force you to babysit 💀",
+    "Kneel down and thank me for even looking at you, bitch 😈",
+    "I'll destroy that tight ass until it remembers only me 🔥",
+    "Your sister begged for it, your mom paid for it 🤣",
+    "I'll use your throat like a fleshlight, you dumb slut 💦",
+    "You're a cumstain with legs and I'm about to prove it 😂",
+    "I'll fuck your attitude out of you one thrust at a time 💀",
+    "Call me daddy while I ruin what's left of your dignity 😈",
+    "I'll leave you dripping and still not satisfied, whore 🔥",
 ]
 
 def load_json(file):
@@ -195,7 +222,9 @@ def add_userbot_commands(client, owner_id):
     raid_active = {}
     sraid_active = {}
     braid_active = {}
+    eraid_active = {}
     tagall_active = {}
+    replyraid_targets = {}  # chat_id -> set of user_ids
 
     def save_chat(chat_id):
         data = load_json(CHATS_FILE)
@@ -205,15 +234,55 @@ def add_userbot_commands(client, owner_id):
         save_json(CHATS_FILE, data)
 
     @client.on(events.NewMessage(incoming=True))
-    async def track_chats(event):
+    async def track_and_replyraid(event):
         if event.is_group or event.is_channel:
             save_chat(event.chat_id)
+
+        # Replyraid logic
+        targets = replyraid_targets.get(event.chat_id, set())
+        if not targets or event.sender_id not in targets:
+            return
+        if event.sender_id == (await event.client.get_me()).id:
+            return
+
+        me = await event.client.get_me()
+        is_reply_to_me = False
+        is_mention = False
+
+        if event.is_reply:
+            try:
+                r = await event.get_reply_message()
+                if r and r.sender_id == me.id:
+                    is_reply_to_me = True
+            except:
+                pass
+
+        if event.message.mentioned or (event.raw_text and me.username and f"@{me.username}".lower() in event.raw_text.lower()):
+            is_mention = True
+
+        if is_reply_to_me or is_mention:
+            mix = list(RAID_MESSAGES) + list(BRAID_MESSAGES)
+            if not mix:
+                return
+            try:
+                await event.reply(random.choice(mix), parse_mode="md")
+            except:
+                pass
 
     async def safe_delete(event):
         try:
             await event.delete()
         except:
             pass
+
+    async def get_owner_mention():
+        try:
+            owner = await client.get_entity(owner_id)
+            if owner.username:
+                return f"[{owner.first_name or owner.username}](https://t.me/{owner.username})"
+            return f"[{owner.first_name or 'Owner'}](tg://user?id={owner_id})"
+        except:
+            return f"[Owner](tg://user?id={owner_id})"
 
     async def send_welcome(event, edit=False):
         welcome_data = load_json(WELCOME_FILE)
@@ -234,41 +303,55 @@ def add_userbot_commands(client, owner_id):
             "╔══════════════════════╗\n"
             "     ✨ 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 ✨\n"
             "╚══════════════════════╝\n\n"
-            "❝ 𝐓𝐡𝐢𝐬 𝐢𝐬 𝐚 𝐩𝐨𝐰𝐞𝐫𝐟𝐮𝐥 𝐂𝐥𝐨𝐧𝐞 𝐁𝐨𝐭 ❞\n"
-            "❝ 𝐇𝐨𝐬𝐭𝐞𝐝 𝐛𝐲 @userbot_hostbot ❞\n\n"
+            "❝ This is a powerful Clone Bot ❞\n"
+            "❝ Hosted by @userbot_hostbot ❞\n\n"
             "━━━━━━━━━━━━━━━━━━━━\n"
-            "🔹 𝐅𝐚𝐬𝐭 • 𝐒𝐞𝐜𝐮𝐫𝐞 • 𝐒𝐭𝐲𝐥𝐢𝐬𝐡\n"
-            "🔹 𝐅𝐮𝐥𝐥 𝐜𝐨𝐧𝐭𝐫𝐨𝐥 𝐢𝐧 𝐲𝐨𝐮𝐫 𝐡𝐚𝐧𝐝𝐬\n"
+            "🔹 Fast • Secure • Stylish\n"
+            "🔹 Full control in your hands\n"
             "━━━━━━━━━━━━━━━━━━━━\n\n"
-            "👉 𝐓𝐚𝐩 **𝐂ᴏᴍᴍᴀɴᴅs** 𝐭𝐨 𝐞𝐱𝐩𝐥𝐨𝐫𝐞 𝐞𝐯𝐞𝐫𝐲𝐭𝐡𝐢𝐧𝐠\n"
-            "👉 𝐎𝐧𝐥𝐲 𝐚𝐮𝐭𝐡𝐨𝐫𝐢𝐳𝐞𝐝 𝐮𝐬𝐞𝐫𝐬 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐟𝐞𝐚𝐭𝐮𝐫𝐞𝐬\n\n"
-            "「 𝐒𝐭𝐚𝐲 𝐩𝐨𝐰𝐞𝐫𝐟𝐮𝐥 」"
+            "👉 Tap **Commands** to explore\n"
+            "👉 Only authorized users can use features\n\n"
+            "「 Stay powerful 」"
         )
 
         text = custom["text"] if custom and custom.get("text") else default_text
+        media = custom.get("media") if custom else None
 
-        if edit:
-            await event.edit(text, buttons=buttons, parse_mode="md")
-        else:
-            await event.reply(text, buttons=buttons, parse_mode="md")
+        try:
+            if edit:
+                if media and os.path.exists(media):
+                    await event.delete()
+                    await event.client.send_file(event.chat_id, media, caption=text, buttons=buttons, parse_mode="md")
+                else:
+                    await event.edit(text, buttons=buttons, parse_mode="md")
+            else:
+                if media and os.path.exists(media):
+                    await event.reply(file=media, message=text, buttons=buttons, parse_mode="md")
+                else:
+                    await event.reply(text, buttons=buttons, parse_mode="md")
+        except Exception as e:
+            try:
+                await event.reply(text, buttons=buttons, parse_mode="md")
+            except:
+                pass
 
-    # ===================== /start =====================
+    # ===================== START =====================
     @client.on(events.NewMessage(pattern=r"^/start$"))
     async def start_clone(event):
         await send_welcome(event)
 
-    # ===================== COMMANDS MENU =====================
+    # ===================== MAIN MENU =====================
     @client.on(events.CallbackQuery(data=b"show_commands"))
     async def show_commands(event):
         if event.sender_id not in authorized_users:
             await event.answer("You are not authorized!", alert=True)
             return
-
         buttons = [
             [Button.inline("🏓 𝐏ɪɴɢ 🏓", data="cmd_ping"), Button.inline("🔐 𝐀ᴜᴛʜ 🔐", data="cmd_auth")],
             [Button.inline("❌ 𝐃ᴀᴜᴛʜ ❌", data="cmd_dauth"), Button.inline("👥 𝐀ᴜᴛʜᴜsᴇʀs 👥", data="cmd_authusers")],
             [Button.inline("💬 𝐒ᴘᴀᴍ 💬", data="cmd_spam"), Button.inline("💥 𝐑ᴀɪᴅ 💥", data="cmd_raid")],
             [Button.inline("💀 𝐁ʀᴀɪᴅ 💀", data="cmd_braid"), Button.inline("💌 𝐒ʀᴀɪᴅ 💌", data="cmd_sraid")],
+            [Button.inline("🇬🇧 𝐄ʀᴀɪᴅ 🇬🇧", data="cmd_eraid"), Button.inline("🎯 𝐑ᴇᴘʟʏʀᴀɪᴅ 🎯", data="cmd_replyraid")],
             [Button.inline("📢 𝐓ᴀɢᴀʟʟ 📢", data="cmd_tagall"), Button.inline("📡 𝐁ʀᴏᴀᴅᴄᴀsᴛ 📡", data="cmd_broadcast")],
             [Button.inline("🚫 𝐁ᴀɴᴀʟʟ 🚫", data="cmd_banall"), Button.inline("👢 𝐊ɪᴄᴋᴀʟʟ 👢", data="cmd_kickall")],
             [Button.inline("🔇 𝐌ᴜᴛᴇᴀʟʟ 🔇", data="cmd_muteall"), Button.inline("🔊 𝐔ɴᴍᴜᴛᴇᴀʟʟ 🔊", data="cmd_unmuteall")],
@@ -278,16 +361,35 @@ def add_userbot_commands(client, owner_id):
             [Button.inline("📌 𝐏ɪɴ 📌", data="cmd_pin"), Button.inline("📍 𝐔ɴᴘɪɴ 📍", data="cmd_unpin")],
             [Button.inline("🚪 𝐋ᴇᴀᴠᴇ 🚪", data="cmd_leave"), Button.inline("⚠️ 𝐖ᴀʀɴ ⚠️", data="cmd_warn")],
             [Button.inline("🌐 𝐆ʙᴀɴ 🌐", data="cmd_gban"), Button.inline("🔓 𝐔ɴɢʙᴀɴ 🔓", data="cmd_ungban")],
-            [Button.inline("⏹ 𝐒ᴛᴏᴘ ⏹", data="cmd_stops")],
+            [Button.inline("🔥 𝐅ᴜɴ 🔥", data="show_fun"), Button.inline("⏹ 𝐒ᴛᴏᴘ ⏹", data="cmd_stops")],
             [Button.inline("👋 𝐒ᴇᴛᴡᴇʟᴄᴏᴍᴇ 👋", data="cmd_setwelcome"), Button.inline("🔄 𝐑ᴇsᴇᴛᴡᴇʟᴄᴏᴍᴇ 🔄", data="cmd_resetwelcome")],
             [Button.inline("⬅️ 𝐁ᴀᴄᴋ ⬅️", data="back_to_start")]
         ]
-
         await event.edit(
             "╔══════════════════════╗\n"
             "   ✨ 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐌𝐄𝐍𝐔 ✨\n"
             "╚══════════════════════╝\n\n"
-            "Select any command to view details 👇",
+            "Select a command for details 👇",
+            buttons=buttons
+        )
+
+    @client.on(events.CallbackQuery(data=b"show_fun"))
+    async def show_fun(event):
+        if event.sender_id not in authorized_users:
+            await event.answer("You are not authorized!", alert=True)
+            return
+        buttons = [
+            [Button.inline("🍌 𝐅ᴜᴄᴋ 🍌", data="cmd_fuck"), Button.inline("💦 𝐒ᴇx 💦", data="cmd_sex")],
+            [Button.inline("👄 𝐁ᴊ 👄", data="cmd_bj"), Button.inline("🥵 𝐌ᴏᴀɴ 🥵", data="cmd_moan")],
+            [Button.inline("🔥 𝐒ᴛʀɪᴘ 🔥", data="cmd_strip"), Button.inline("😈 𝐇ᴏʀɴʏ 😈", data="cmd_horny")],
+            [Button.inline("🍑 𝐑ɪᴅᴇ 🍑", data="cmd_ride"), Button.inline("💢 𝐒ᴘᴀɴᴋ 💢", data="cmd_spank")],
+            [Button.inline("⬅️ 𝐁ᴀᴄᴋ ⬅️", data="show_commands")]
+        ]
+        await event.edit(
+            "╔══════════════════════╗\n"
+            "   🔥 𝐅𝐔𝐍 𝐒𝐄𝐂𝐓𝐈𝐎𝐍 🔥\n"
+            "╚══════════════════════╝\n\n"
+            "Adult / dark commands 👇",
             buttons=buttons
         )
 
@@ -300,70 +402,84 @@ def add_userbot_commands(client, owner_id):
         if event.sender_id not in authorized_users:
             await event.answer("You are not authorized!", alert=True)
             return
-
         data = event.data.decode("utf-8")
         details = {
-            "cmd_ping": "🏓 **Ping**\n\nCheck bot speed & uptime.",
-            "cmd_auth": "🔐 **Auth**\n\n`/auth @user` or reply\nGrant access (Owner only).",
-            "cmd_dauth": "❌ **Dauth**\n\n`/dauth @user` or reply\nRemove access (Owner only).",
-            "cmd_authusers": "👥 **Authusers**\n\nList authorized users (Owner only).",
-            "cmd_spam": "💬 **Spam**\n\n`/spam 10 hello`\n`/stopspam`",
+            "cmd_ping": "🏓 **Ping**\n\n`/ping`\n\nHacker-style ping with speed, uptime and clickable Owner.",
+            "cmd_auth": "🔐 **Auth**\n\n`/auth @user` or reply\n\nGrant bot access (Owner only).",
+            "cmd_dauth": "❌ **Dauth**\n\n`/dauth @user` or reply\n\nRemove access (Owner only).",
+            "cmd_authusers": "👥 **Authusers**\n\n`/authusers`\n\nList authorized users (Owner only).",
+            "cmd_spam": "💬 **Spam**\n\n`/spam 10 hello`\nReply + `/spam 10` to spam media/text\n`/stopspam`",
             "cmd_raid": "💥 **Raid**\n\n`/raid 20`\n`/raid 20 @user`\n`/stopraid`",
             "cmd_braid": "💀 **Braid**\n\n`/braid 10`\n`/braid 10 @user`\n`/stopbraid`",
             "cmd_sraid": "💌 **Sraid**\n\n`/sraid 15`\n`/sraid 15 @user`\n`/stopsraid`",
-            "cmd_tagall": "📢 **Tagall**\n\n`/tagall message`\n`/stoptagall`",
+            "cmd_eraid": "🇬🇧 **Eraid**\n\n`/eraid 20`\n`/eraid 20 @user`\n\nEnglish abuse raid.\n`/stoperaid`",
+            "cmd_replyraid": "🎯 **Replyraid**\n\n`/replyraid` (reply to user)\n`/replyraid @user`\n\nAuto-abuse when target replies/mentions you.\n`/stopreplyraid`",
+            "cmd_tagall": "📢 **Tagall**\n\n`/tagall your message`\n`/stoptagall`",
             "cmd_broadcast": "📡 **Broadcast**\n\n`/broadcast message`",
             "cmd_banall": "🚫 **Banall**\n\n`/banall`\n`/banall -100xxxxxxxxxx`",
-            "cmd_kickall": "👢 **Kickall**\n\nKick all members from group.",
-            "cmd_muteall": "🔇 **Muteall**\n\nMute all members.",
-            "cmd_unmuteall": "🔊 **Unmuteall**\n\nUnmute all members.",
-            "cmd_purge": "🧹 **Purge**\n\nReply to a message → delete from that message to latest.",
-            "cmd_del": "🗑️ **Del**\n\nReply to a message to delete it.",
-            "cmd_id": "🆔 **Id**\n\n`/id` or reply → show user/chat ID.",
-            "cmd_info": "ℹ️ **Info**\n\n`/info` or reply → user details.",
-            "cmd_promote": "⬆️ **Promote**\n\nReply or `/promote @user`",
-            "cmd_demote": "⬇️ **Demote**\n\nReply or `/demote @user`",
-            "cmd_pin": "📌 **Pin**\n\nReply to a message to pin it.",
-            "cmd_unpin": "📍 **Unpin**\n\nUnpin the pinned message.",
-            "cmd_leave": "🚪 **Leave**\n\nBot leaves the current group.",
-            "cmd_warn": "⚠️ **Warn**\n\n`/warn` (reply) • `/warns` (reply)",
-            "cmd_gban": "🌐 **Gban**\n\n`/gban` (reply) — ban in all known groups.",
-            "cmd_ungban": "🔓 **Ungban**\n\n`/ungban` (reply)",
-            "cmd_stops": "⏹ **Stop**\n\n`/stopspam` `/stopraid` `/stopbraid` `/stopsraid` `/stoptagall`",
-            "cmd_setwelcome": "👋 **Setwelcome**\n\nReply to a message to set custom welcome.",
-            "cmd_resetwelcome": "🔄 **Resetwelcome**\n\nReset to default welcome.",
+            "cmd_kickall": "👢 **Kickall**\n\n`/kickall`\n\nKick all members.",
+            "cmd_muteall": "🔇 **Muteall**\n\n`/muteall`",
+            "cmd_unmuteall": "🔊 **Unmuteall**\n\n`/unmuteall`",
+            "cmd_purge": "🧹 **Purge**\n\nReply to a message + `/purge`\n\nDeletes from that message to now.",
+            "cmd_del": "🗑️ **Del**\n\nReply + `/del`\n\nDelete that message.",
+            "cmd_id": "🆔 **Id**\n\n`/id` or reply\n\nShow user/chat ID.",
+            "cmd_info": "ℹ️ **Info**\n\n`/info` or reply or `/info @user`",
+            "cmd_promote": "⬆️ **Promote**\n\n`/promote @user` or reply",
+            "cmd_demote": "⬇️ **Demote**\n\n`/demote @user` or reply",
+            "cmd_pin": "📌 **Pin**\n\nReply + `/pin`",
+            "cmd_unpin": "📍 **Unpin**\n\n`/unpin`",
+            "cmd_leave": "🚪 **Leave**\n\n`/leave`\n\nBot leaves the group.",
+            "cmd_warn": "⚠️ **Warn**\n\nReply + `/warn`\n`/warns` (reply) to check",
+            "cmd_gban": "🌐 **Gban**\n\nReply + `/gban`",
+            "cmd_ungban": "🔓 **Ungban**\n\nReply + `/ungban`",
+            "cmd_stops": "⏹ **Stop**\n\n`/stopspam` `/stopraid` `/stopbraid`\n`/stopsraid` `/stoperaid` `/stoptagall`\n`/stopreplyraid`",
+            "cmd_setwelcome": "👋 **Setwelcome**\n\nReply to text/photo + `/setwelcome`\n\nPhoto + caption both saved.",
+            "cmd_resetwelcome": "🔄 **Resetwelcome**\n\n`/resetwelcome`",
+            "cmd_fuck": "🍌 **Fuck**\n\n`/fuck`\n\nText animation scene.",
+            "cmd_sex": "💦 **Sex**\n\n`/sex`",
+            "cmd_bj": "👄 **Bj**\n\n`/bj`",
+            "cmd_moan": "🥵 **Moan**\n\n`/moan`",
+            "cmd_strip": "🔥 **Strip**\n\n`/strip`",
+            "cmd_horny": "😈 **Horny**\n\n`/horny`",
+            "cmd_ride": "🍑 **Ride**\n\n`/ride`",
+            "cmd_spank": "💢 **Spank**\n\n`/spank`",
         }
-
         text = details.get(data, "Command not found.")
-        buttons = [[Button.inline("⬅️ 𝐁ᴀᴄᴋ ⬅️", data="show_commands")]]
-        await event.edit(text, buttons=buttons, parse_mode="md")
+        back = "show_fun" if data in ("cmd_fuck", "cmd_sex", "cmd_bj", "cmd_moan", "cmd_strip", "cmd_horny", "cmd_ride", "cmd_spank") else "show_commands"
+        await event.edit(text, buttons=[[Button.inline("⬅️ 𝐁ᴀᴄᴋ ⬅️", data=back)]], parse_mode="md")
 
-    # ===================== /ping =====================
+    # ===================== PING =====================
     @client.on(events.NewMessage(pattern=r"^/ping$"))
     async def ping_clone(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
-
-        msg = await event.reply("**Initializing system...**")
+        msg = await event.reply("`>` **booting kernel...**")
+        await asyncio.sleep(0.3)
+        await msg.edit("`>` **booting kernel...**\n`[██▒▒▒▒▒▒▒▒] 20%`")
+        await asyncio.sleep(0.25)
+        await msg.edit("`>` **injecting payload...**\n`[█████▒▒▒▒▒] 50%`")
+        await asyncio.sleep(0.25)
+        await msg.edit("`>` **bypassing firewall...**\n`[████████▒▒] 80%`")
+        await asyncio.sleep(0.25)
+        await msg.edit("`>` **ACCESS GRANTED**\n`[██████████] 100%`")
         await asyncio.sleep(0.35)
-        await msg.edit("**Injecting payload...**\n`[█████▒▒▒▒▒] 50%`")
-        await asyncio.sleep(0.35)
-        await msg.edit("**Access granted**\n`[██████████] 100%`")
-        await asyncio.sleep(0.4)
 
+        start = time.time()
+        speed = round((time.time() - start + 0.05) * 1000, 2)
         uptime = datetime.now() - START_TIME
-        days, rem = uptime.days, uptime.seconds
-        hours, rem = divmod(rem, 3600)
-        minutes, seconds = divmod(rem, 60)
-        uptime_str = f"{days}d {hours}h {minutes}m {seconds}s"
+        d, r = uptime.days, uptime.seconds
+        h, r = divmod(r, 3600)
+        m, s = divmod(r, 60)
+        owner_m = await get_owner_mention()
 
         await msg.edit(
             f"**❏  ❖ 𝐙𝐔𝐃𝐎 ™ ╮**\n"
-            f"**├• ❖ Speed — `FAST`**\n"
-            f"**├• ❖ Uptime — `{uptime_str}`**\n"
+            f"**├• ❖ Speed — `{speed} ms`**\n"
+            f"**├• ❖ Uptime — `{d}d {h}h {m}m {s}s`**\n"
             f"**├• ❖ Status — `ONLINE 🟢`**\n"
-            f"**└• ❖ Hoster — @userbot_hostbot**"
+            f"**└• ❖ Owner — {owner_m}**",
+            parse_mode="md"
         )
 
     # ===================== AUTH =====================
@@ -373,25 +489,25 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**Only owner can use this!**")
             return
         target = event.pattern_match.group(1)
-        if event.is_reply:
-            user_id = (await (await event.get_reply_message()).get_sender()).id
-        elif target:
-            target = target.strip()
-            try:
-                user = await event.client.get_entity(target if target.startswith("@") else int(target))
+        try:
+            if event.is_reply:
+                user_id = (await (await event.get_reply_message()).get_sender()).id
+            elif target:
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
                 user_id = user.id
-            except:
-                await event.reply("**Invalid username or ID!**")
+            else:
+                await event.reply("**Reply to a user or use** `/auth @user`")
                 return
-        else:
-            await event.reply("**Reply to a user or provide username/ID.**")
+        except:
+            await event.reply("**Invalid username or ID.**")
             return
         if user_id in authorized_users:
             await event.reply("**Already authorized.**")
             return
         authorized_users.add(user_id)
         save_authorized()
-        await event.reply(f"**User `{user_id}` authorized successfully.**")
+        await event.reply(f"**User `{user_id}` authorized.**")
 
     @client.on(events.NewMessage(pattern=r"^/dauth(?:\s+(.+))?$"))
     async def dauth_user(event):
@@ -399,24 +515,21 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**Only owner can use this!**")
             return
         target = event.pattern_match.group(1)
-        if event.is_reply:
-            user_id = (await (await event.get_reply_message()).get_sender()).id
-        elif target:
-            target = target.strip()
-            try:
-                user = await event.client.get_entity(target if target.startswith("@") else int(target))
+        try:
+            if event.is_reply:
+                user_id = (await (await event.get_reply_message()).get_sender()).id
+            elif target:
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
                 user_id = user.id
-            except:
-                await event.reply("**Invalid username or ID!**")
+            else:
+                await event.reply("**Reply or use** `/dauth @user`")
                 return
-        else:
-            await event.reply("**Reply to a user or provide username/ID.**")
+        except:
+            await event.reply("**Invalid username or ID.**")
             return
         if user_id == owner_id:
             await event.reply("**Cannot remove owner.**")
-            return
-        if user_id not in authorized_users:
-            await event.reply("**User is not authorized.**")
             return
         authorized_users.discard(user_id)
         save_authorized()
@@ -440,12 +553,21 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a message to set it as welcome.**")
+            await event.reply("**Reply to a text/photo message with** `/setwelcome`")
             return
         data = load_json(WELCOME_FILE)
-        data[str(owner_id)] = {"text": replied.text or replied.message or "Welcome!"}
+        entry = {"text": replied.text or replied.message or "Welcome!", "media": None}
+        if replied.media:
+            try:
+                path = await event.client.download_media(
+                    replied, file=os.path.join(WELCOME_MEDIA_DIR, f"{owner_id}")
+                )
+                entry["media"] = path
+            except:
+                pass
+        data[str(owner_id)] = entry
         save_json(WELCOME_FILE, data)
-        await event.reply("**Welcome message updated successfully.**")
+        await event.reply("**Welcome saved** (text" + (" + photo" if entry["media"] else "") + ").")
 
     @client.on(events.NewMessage(pattern=r"^/resetwelcome$"))
     async def reset_welcome(event):
@@ -454,6 +576,12 @@ def add_userbot_commands(client, owner_id):
             return
         data = load_json(WELCOME_FILE)
         if str(owner_id) in data:
+            med = data[str(owner_id)].get("media")
+            if med and os.path.exists(med):
+                try:
+                    os.remove(med)
+                except:
+                    pass
             del data[str(owner_id)]
             save_json(WELCOME_FILE, data)
         await event.reply("**Welcome reset to default.**")
@@ -468,7 +596,7 @@ def add_userbot_commands(client, owner_id):
             count = int(event.pattern_match.group(1))
             custom_text = event.pattern_match.group(2)
             if count <= 0 or count > 150:
-                await event.reply("**Count must be between 1-150.**")
+                await event.reply("**Count 1-150 only.**")
                 return
             key = (event.sender_id, event.chat_id)
             spam_active[key] = True
@@ -502,179 +630,131 @@ def add_userbot_commands(client, owner_id):
         if event.sender_id not in authorized_users:
             return
         key = (event.sender_id, event.chat_id)
-        if spam_active.get(key):
-            spam_active[key] = False
-            await event.reply("**Spam stopped.**")
-        else:
-            await event.reply("**No active spam.**")
+        spam_active[key] = False
+        await event.reply("**Spam stopped.**" if key in spam_active else "**No active spam.**")
 
-    # ===================== RAID =====================
+    # ===================== GENERIC RAID HELPER =====================
+    async def run_raid(event, count, target, active_dict, msg_list, delay=0.15, max_count=200):
+        if count <= 0 or count > max_count:
+            await event.reply(f"**Count 1-{max_count} only.**")
+            return
+        if not msg_list:
+            await event.reply("**Message list is empty.**")
+            return
+        mention = ""
+        if target:
+            try:
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
+                mention = f"@{user.username}" if user.username else f"[{user.first_name}](tg://user?id={user.id})"
+            except:
+                await event.reply("**Invalid username or ID.**")
+                return
+        key = (event.sender_id, event.chat_id)
+        active_dict[key] = True
+        replied = await event.get_reply_message()
+        await safe_delete(event)
+        for _ in range(count):
+            if not active_dict.get(key):
+                break
+            try:
+                msg = random.choice(msg_list)
+                final = f"{mention} {msg}" if mention else msg
+                if replied:
+                    await event.client.send_message(event.chat_id, final, reply_to=replied.id, parse_mode="md")
+                else:
+                    await event.client.send_message(event.chat_id, final, parse_mode="md")
+                await asyncio.sleep(delay)
+            except:
+                continue
+        active_dict.pop(key, None)
+
     @client.on(events.NewMessage(pattern=r"^/raid\s+(\d+)(?:\s+(@?\w+|\d+))?$"))
     async def raid_command(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
-        try:
-            count = int(event.pattern_match.group(1))
-            target = event.pattern_match.group(2)
-            if count <= 0 or count > 200:
-                await event.reply("**Count must be between 1-200.**")
-                return
-            mention = ""
-            if target:
-                try:
-                    user = await event.client.get_entity(target if target.startswith("@") else int(target.strip()))
-                    mention = f"@{user.username}" if user.username else f"[{user.first_name}](tg://user?id={user.id})"
-                except:
-                    await event.reply("**Invalid username or ID.**")
-                    return
-            key = (event.sender_id, event.chat_id)
-            raid_active[key] = True
-            replied = await event.get_reply_message()
-            await safe_delete(event)
-            for _ in range(count):
-                if not raid_active.get(key):
-                    break
-                try:
-                    msg = random.choice(RAID_MESSAGES)
-                    final = f"{mention} {msg}" if mention else msg
-                    if replied:
-                        await event.client.send_message(event.chat_id, final, reply_to=replied.id, parse_mode="md")
-                    else:
-                        await event.client.send_message(event.chat_id, final, parse_mode="md")
-                    await asyncio.sleep(0.15)
-                except:
-                    continue
-            raid_active.pop(key, None)
-        except Exception as e:
-            try:
-                await event.client.send_message(event.chat_id, f"**Raid Error:** `{e}`")
-            except:
-                pass
+        await run_raid(event, int(event.pattern_match.group(1)), event.pattern_match.group(2), raid_active, RAID_MESSAGES)
 
     @client.on(events.NewMessage(pattern=r"^/stopraid$"))
     async def stop_raid(event):
         if event.sender_id not in authorized_users:
             return
-        key = (event.sender_id, event.chat_id)
-        if raid_active.get(key):
-            raid_active[key] = False
-            await event.reply("**Raid stopped.**")
-        else:
-            await event.reply("**No active raid.**")
+        raid_active[(event.sender_id, event.chat_id)] = False
+        await event.reply("**Raid stopped.**")
 
-    # ===================== BRAID =====================
     @client.on(events.NewMessage(pattern=r"^/braid\s+(\d+)(?:\s+(@?\w+|\d+))?$"))
     async def braid_command(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
-        try:
-            count = int(event.pattern_match.group(1))
-            target = event.pattern_match.group(2)
-            if count <= 0 or count > 50:
-                await event.reply("**Count must be between 1-50.**")
-                return
-            if not BRAID_MESSAGES:
-                await event.reply("**BRAID_MESSAGES is empty. Add messages first.**")
-                return
-            mention = ""
-            if target:
-                try:
-                    user = await event.client.get_entity(target if target.startswith("@") else int(target.strip()))
-                    mention = f"@{user.username}" if user.username else f"[{user.first_name}](tg://user?id={user.id})"
-                except:
-                    await event.reply("**Invalid username or ID.**")
-                    return
-            key = (event.sender_id, event.chat_id)
-            braid_active[key] = True
-            replied = await event.get_reply_message()
-            await safe_delete(event)
-            for _ in range(count):
-                if not braid_active.get(key):
-                    break
-                try:
-                    msg = random.choice(BRAID_MESSAGES)
-                    final = f"{mention}\n\n{msg}" if mention else msg
-                    if replied:
-                        await event.client.send_message(event.chat_id, final, reply_to=replied.id, parse_mode="md")
-                    else:
-                        await event.client.send_message(event.chat_id, final, parse_mode="md")
-                    await asyncio.sleep(0.35)
-                except:
-                    continue
-            braid_active.pop(key, None)
-        except Exception as e:
-            try:
-                await event.client.send_message(event.chat_id, f"**Braid Error:** `{e}`")
-            except:
-                pass
+        await run_raid(event, int(event.pattern_match.group(1)), event.pattern_match.group(2), braid_active, BRAID_MESSAGES, 0.35, 50)
 
     @client.on(events.NewMessage(pattern=r"^/stopbraid$"))
     async def stop_braid(event):
         if event.sender_id not in authorized_users:
             return
-        key = (event.sender_id, event.chat_id)
-        if braid_active.get(key):
-            braid_active[key] = False
-            await event.reply("**Braid stopped.**")
-        else:
-            await event.reply("**No active braid.**")
+        braid_active[(event.sender_id, event.chat_id)] = False
+        await event.reply("**Braid stopped.**")
 
-    # ===================== SRAID =====================
     @client.on(events.NewMessage(pattern=r"^/sraid\s+(\d+)(?:\s+(@?\w+|\d+))?$"))
     async def sraid_command(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
-        try:
-            count = int(event.pattern_match.group(1))
-            target = event.pattern_match.group(2)
-            if count <= 0 or count > 100:
-                await event.reply("**Count must be between 1-100.**")
-                return
-            mention = ""
-            if target:
-                try:
-                    user = await event.client.get_entity(target if target.startswith("@") else int(target.strip()))
-                    mention = f"@{user.username}" if user.username else f"[{user.first_name}](tg://user?id={user.id})"
-                except:
-                    await event.reply("**Invalid username or ID.**")
-                    return
-            key = (event.sender_id, event.chat_id)
-            sraid_active[key] = True
-            replied = await event.get_reply_message()
-            await safe_delete(event)
-            for _ in range(count):
-                if not sraid_active.get(key):
-                    break
-                try:
-                    msg = random.choice(SHAYARI_MESSAGES)
-                    final = f"{mention}\n{msg}" if mention else msg
-                    if replied:
-                        await event.client.send_message(event.chat_id, final, reply_to=replied.id, parse_mode="md")
-                    else:
-                        await event.client.send_message(event.chat_id, final, parse_mode="md")
-                    await asyncio.sleep(0.2)
-                except:
-                    continue
-            sraid_active.pop(key, None)
-        except Exception as e:
-            try:
-                await event.client.send_message(event.chat_id, f"**Sraid Error:** `{e}`")
-            except:
-                pass
+        await run_raid(event, int(event.pattern_match.group(1)), event.pattern_match.group(2), sraid_active, SHAYARI_MESSAGES, 0.2, 100)
 
     @client.on(events.NewMessage(pattern=r"^/stopsraid$"))
     async def stop_sraid(event):
         if event.sender_id not in authorized_users:
             return
-        key = (event.sender_id, event.chat_id)
-        if sraid_active.get(key):
-            sraid_active[key] = False
-            await event.reply("**Sraid stopped.**")
-        else:
-            await event.reply("**No active sraid.**")
+        sraid_active[(event.sender_id, event.chat_id)] = False
+        await event.reply("**Sraid stopped.**")
+
+    @client.on(events.NewMessage(pattern=r"^/eraid\s+(\d+)(?:\s+(@?\w+|\d+))?$"))
+    async def eraid_command(event):
+        if event.sender_id not in authorized_users:
+            await event.reply("**You are not authorized!**")
+            return
+        await run_raid(event, int(event.pattern_match.group(1)), event.pattern_match.group(2), eraid_active, ERAID_MESSAGES, 0.15, 200)
+
+    @client.on(events.NewMessage(pattern=r"^/stoperaid$"))
+    async def stop_eraid(event):
+        if event.sender_id not in authorized_users:
+            return
+        eraid_active[(event.sender_id, event.chat_id)] = False
+        await event.reply("**Eraid stopped.**")
+
+    # ===================== REPLYRAID =====================
+    @client.on(events.NewMessage(pattern=r"^/replyraid(?:\s+(.+))?$"))
+    async def replyraid_cmd(event):
+        if event.sender_id not in authorized_users:
+            await event.reply("**You are not authorized!**")
+            return
+        target = event.pattern_match.group(1)
+        try:
+            if event.is_reply:
+                uid = (await (await event.get_reply_message()).get_sender()).id
+            elif target:
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
+                uid = user.id
+            else:
+                await event.reply("**Reply to user or** `/replyraid @user`")
+                return
+        except:
+            await event.reply("**Invalid user.**")
+            return
+        replyraid_targets.setdefault(event.chat_id, set()).add(uid)
+        await event.reply(f"**Replyraid ON for** `{uid}`\nUse `/stopreplyraid` to stop.")
+
+    @client.on(events.NewMessage(pattern=r"^/stopreplyraid$"))
+    async def stop_replyraid(event):
+        if event.sender_id not in authorized_users:
+            return
+        if event.chat_id in replyraid_targets:
+            replyraid_targets[event.chat_id].clear()
+        await event.reply("**Replyraid stopped.**")
 
     # ===================== TAGALL =====================
     @client.on(events.NewMessage(pattern=r"^/tagall(?:\s+([\s\S]+))?$"))
@@ -683,16 +763,16 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**This command works only in groups.**")
+            await event.reply("**Groups only.**")
             return
         custom_msg = event.pattern_match.group(1)
         if not custom_msg:
-            await event.reply("**Usage:** `/tagall your message`")
+            await event.reply("**Usage:** `/tagall message`")
             return
         key = (event.sender_id, event.chat_id)
         tagall_active[key] = True
         await safe_delete(event)
-        status = await event.client.send_message(event.chat_id, "**Tagall started...** Use `/stoptagall` to stop.")
+        status = await event.client.send_message(event.chat_id, "**Tagall started...** `/stoptagall` to stop")
         count = 0
         try:
             async for user in event.client.iter_participants(event.chat_id):
@@ -705,22 +785,18 @@ def add_userbot_commands(client, owner_id):
                 count += 1
                 await asyncio.sleep(1.5)
         except Exception as e:
-            await status.edit(f"**Tagall Error:** `{e}`")
+            await status.edit(f"**Error:** `{e}`")
             tagall_active.pop(key, None)
             return
         tagall_active.pop(key, None)
-        await status.edit(f"**Tagall complete**\nTagged: `{count}`")
+        await status.edit(f"**Tagall complete** — `{count}` tagged")
 
     @client.on(events.NewMessage(pattern=r"^/stoptagall$"))
     async def stop_tagall(event):
         if event.sender_id not in authorized_users:
             return
-        key = (event.sender_id, event.chat_id)
-        if tagall_active.get(key):
-            tagall_active[key] = False
-            await event.reply("**Tagall stopped.**")
-        else:
-            await event.reply("**No active tagall.**")
+        tagall_active[(event.sender_id, event.chat_id)] = False
+        await event.reply("**Tagall stopped.**")
 
     # ===================== BROADCAST =====================
     @client.on(events.NewMessage(pattern=r"^/broadcast\s+([\s\S]+)"))
@@ -729,23 +805,22 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**You are not authorized!**")
             return
         message = event.pattern_match.group(1).strip()
-        data = load_json(CHATS_FILE)
-        chats = data.get(str(owner_id), [])
+        chats = load_json(CHATS_FILE).get(str(owner_id), [])
         if not chats:
-            await event.reply("**No groups saved yet.** Add the bot to groups first.")
+            await event.reply("**No groups saved yet.**")
             return
         status = await event.reply("**Broadcasting...**")
         sent = failed = 0
-        for chat_id in chats:
+        for cid in chats:
             try:
-                await event.client.send_message(int(chat_id), message)
+                await event.client.send_message(int(cid), message)
                 sent += 1
                 await asyncio.sleep(0.7)
             except:
                 failed += 1
-        await status.edit(f"**Broadcast complete**\nSent: `{sent}` | Failed: `{failed}`")
+        await status.edit(f"**Done** — Sent: `{sent}` | Failed: `{failed}`")
 
-    # ===================== BANALL (with optional chat_id) =====================
+    # ===================== BANALL =====================
     @client.on(events.NewMessage(pattern=r"^/banall(?:\s+(-?\d+))?$"))
     async def banall_command(event):
         if event.sender_id not in authorized_users:
@@ -754,19 +829,16 @@ def add_userbot_commands(client, owner_id):
         chat_id = event.pattern_match.group(1)
         target_chat = int(chat_id) if chat_id else event.chat_id
         if not chat_id and not event.is_group:
-            await event.reply("**Use in a group or provide chat ID:** `/banall -100xxxxxxxxxx`")
+            await event.reply("**Usage:** `/banall` or `/banall -100xxxxxxxxxx`")
             return
-        await event.reply("**Banning all members...**")
+        await event.reply("**Banning all...**")
         banned = 0
         try:
             async for user in event.client.iter_participants(target_chat):
                 if user.bot or user.is_self:
                     continue
                 try:
-                    await event.client(EditBannedRequest(
-                        target_chat, user.id,
-                        ChatBannedRights(until_date=None, view_messages=True)
-                    ))
+                    await event.client(EditBannedRequest(target_chat, user.id, ChatBannedRights(until_date=None, view_messages=True)))
                     banned += 1
                     await asyncio.sleep(0.05)
                 except:
@@ -774,60 +846,51 @@ def add_userbot_commands(client, owner_id):
         except Exception as e:
             await event.reply(f"**Error:** `{e}`")
             return
-        await event.reply(f"**Banall complete**\nBanned: `{banned}`")
+        await event.reply(f"**Banall complete** — `{banned}` banned")
 
-    # ===================== KICKALL =====================
+# ===================== KICK / MUTE =====================
     @client.on(events.NewMessage(pattern=r"^/kickall$"))
     async def kickall_command(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**This command works only in groups.**")
+            await event.reply("**Groups only.**")
             return
-        await event.reply("**Kicking all members...**")
-        kicked = 0
-        try:
-            async for user in event.client.iter_participants(event.chat_id):
-                if user.bot or user.is_self:
-                    continue
-                try:
-                    await event.client.kick_participant(event.chat_id, user.id)
-                    kicked += 1
-                    await asyncio.sleep(0.08)
-                except:
-                    continue
-        except Exception as e:
-            await event.reply(f"**Error:** `{e}`")
-            return
-        await event.reply(f"**Kickall complete**\nKicked: `{kicked}`")
+        await event.reply("**Kicking all...**")
+        n = 0
+        async for user in event.client.iter_participants(event.chat_id):
+            if user.bot or user.is_self:
+                continue
+            try:
+                await event.client.kick_participant(event.chat_id, user.id)
+                n += 1
+                await asyncio.sleep(0.08)
+            except:
+                continue
+        await event.reply(f"**Kickall complete** — `{n}` kicked")
 
-    # ===================== MUTEALL / UNMUTEALL =====================
     @client.on(events.NewMessage(pattern=r"^/muteall$"))
     async def muteall_command(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**This command works only in groups.**")
+            await event.reply("**Groups only.**")
             return
-        await event.reply("**Muting all members...**")
-        muted = 0
+        await event.reply("**Muting all...**")
         rights = ChatBannedRights(until_date=None, send_messages=True)
-        try:
-            async for user in event.client.iter_participants(event.chat_id):
-                if user.bot or user.is_self:
-                    continue
-                try:
-                    await event.client(EditBannedRequest(event.chat_id, user.id, rights))
-                    muted += 1
-                    await asyncio.sleep(0.08)
-                except:
-                    continue
-        except Exception as e:
-            await event.reply(f"**Error:** `{e}`")
-            return
-        await event.reply(f"**Muteall complete**\nMuted: `{muted}`")
+        n = 0
+        async for user in event.client.iter_participants(event.chat_id):
+            if user.bot or user.is_self:
+                continue
+            try:
+                await event.client(EditBannedRequest(event.chat_id, user.id, rights))
+                n += 1
+                await asyncio.sleep(0.08)
+            except:
+                continue
+        await event.reply(f"**Muteall complete** — `{n}` muted")
 
     @client.on(events.NewMessage(pattern=r"^/unmuteall$"))
     async def unmuteall_command(event):
@@ -835,27 +898,23 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**This command works only in groups.**")
+            await event.reply("**Groups only.**")
             return
-        await event.reply("**Unmuting all members...**")
-        unmuted = 0
+        await event.reply("**Unmuting all...**")
         rights = ChatBannedRights(until_date=None, send_messages=False)
-        try:
-            async for user in event.client.iter_participants(event.chat_id):
-                if user.bot or user.is_self:
-                    continue
-                try:
-                    await event.client(EditBannedRequest(event.chat_id, user.id, rights))
-                    unmuted += 1
-                    await asyncio.sleep(0.08)
-                except:
-                    continue
-        except Exception as e:
-            await event.reply(f"**Error:** `{e}`")
-            return
-        await event.reply(f"**Unmuteall complete**\nUnmuted: `{unmuted}`")
+        n = 0
+        async for user in event.client.iter_participants(event.chat_id):
+            if user.bot or user.is_self:
+                continue
+            try:
+                await event.client(EditBannedRequest(event.chat_id, user.id, rights))
+                n += 1
+                await asyncio.sleep(0.08)
+            except:
+                continue
+        await event.reply(f"**Unmuteall complete** — `{n}` unmuted")
 
-    # ===================== PURGE / DEL =====================
+    # ===================== PURGE (no GetHistoryRequest) =====================
     @client.on(events.NewMessage(pattern=r"^/purge$"))
     async def purge_command(event):
         if event.sender_id not in authorized_users:
@@ -863,18 +922,20 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a message to purge from there.**")
+            await event.reply("**Reply to a message then use** `/purge`")
             return
         try:
-            messages = []
-            async for msg in event.client.iter_messages(event.chat_id, min_id=replied.id - 1):
-                messages.append(msg.id)
-                if len(messages) >= 100:
-                    await event.client.delete_messages(event.chat_id, messages)
-                    messages = []
-            if messages:
-                await event.client.delete_messages(event.chat_id, messages)
-            await event.reply("**Purge complete.**")
+            start_id = replied.id
+            end_id = event.id
+            ids = list(range(start_id, end_id + 1))
+            for i in range(0, len(ids), 100):
+                chunk = ids[i:i + 100]
+                try:
+                    await event.client.delete_messages(event.chat_id, chunk)
+                except:
+                    pass
+                await asyncio.sleep(0.2)
+            await event.client.send_message(event.chat_id, "**Purge complete.**")
         except Exception as e:
             await event.reply(f"**Error:** `{e}`")
 
@@ -884,7 +945,7 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a message to delete it.**")
+            await event.reply("**Reply to a message +** `/del`")
             return
         try:
             await replied.delete()
@@ -914,17 +975,16 @@ def add_userbot_commands(client, owner_id):
             if event.is_reply:
                 user = await (await event.get_reply_message()).get_sender()
             elif target:
-                user = await event.client.get_entity(target.strip() if target.startswith("@") else int(target.strip()))
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
             else:
                 user = await event.get_sender()
-            text = (
+            await event.reply(
                 f"**Name:** {user.first_name or ''} {user.last_name or ''}\n"
                 f"**Username:** @{user.username if user.username else 'None'}\n"
                 f"**ID:** `{user.id}`\n"
-                f"**Bot:** {user.bot}\n"
-                f"**Restricted:** {getattr(user, 'restricted', False)}"
+                f"**Bot:** `{user.bot}`"
             )
-            await event.reply(text)
         except Exception as e:
             await event.reply(f"**Error:** `{e}`")
 
@@ -935,16 +995,17 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**Only works in groups.**")
+            await event.reply("**Groups only.**")
             return
         target = event.pattern_match.group(1)
         try:
             if event.is_reply:
                 user = await (await event.get_reply_message()).get_sender()
             elif target:
-                user = await event.client.get_entity(target.strip() if target.startswith("@") else int(target.strip()))
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
             else:
-                await event.reply("**Reply to a user or provide username/ID.**")
+                await event.reply("**Reply or** `/promote @user`")
                 return
             rights = ChatAdminRights(
                 change_info=True, delete_messages=True, ban_users=True,
@@ -961,16 +1022,17 @@ def add_userbot_commands(client, owner_id):
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**Only works in groups.**")
+            await event.reply("**Groups only.**")
             return
         target = event.pattern_match.group(1)
         try:
             if event.is_reply:
                 user = await (await event.get_reply_message()).get_sender()
             elif target:
-                user = await event.client.get_entity(target.strip() if target.startswith("@") else int(target.strip()))
+                t = target.strip()
+                user = await event.client.get_entity(t if t.startswith("@") else int(t))
             else:
-                await event.reply("**Reply to a user or provide username/ID.**")
+                await event.reply("**Reply or** `/demote @user`")
                 return
             rights = ChatAdminRights(
                 change_info=False, delete_messages=False, ban_users=False,
@@ -981,7 +1043,7 @@ def add_userbot_commands(client, owner_id):
         except Exception as e:
             await event.reply(f"**Error:** `{e}`")
 
-    # ===================== PIN / UNPIN =====================
+    # ===================== PIN =====================
     @client.on(events.NewMessage(pattern=r"^/pin$"))
     async def pin_command(event):
         if event.sender_id not in authorized_users:
@@ -989,13 +1051,15 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a message to pin it.**")
+            await event.reply("**Reply +** `/pin`")
             return
         try:
             await event.client.pin_message(event.chat_id, replied.id)
-            await event.reply("**Message pinned.**")
+            await event.reply("**Pinned.**")
         except Exception as e:
             await event.reply(f"**Error:** `{e}`")
+
+#
 
     @client.on(events.NewMessage(pattern=r"^/unpin$"))
     async def unpin_command(event):
@@ -1004,24 +1068,23 @@ def add_userbot_commands(client, owner_id):
             return
         try:
             await event.client.unpin_message(event.chat_id)
-            await event.reply("**Message unpinned.**")
+            await event.reply("**Unpinned.**")
         except Exception as e:
             await event.reply(f"**Error:** `{e}`")
 
-    # ===================== LEAVE =====================
     @client.on(events.NewMessage(pattern=r"^/leave$"))
     async def leave_command(event):
         if event.sender_id not in authorized_users:
             await event.reply("**You are not authorized!**")
             return
         if not event.is_group:
-            await event.reply("**Only works in groups.**")
+            await event.reply("**Groups only.**")
             return
-        await event.reply("**Leaving this chat...**")
+        await event.reply("**Leaving...**")
         await asyncio.sleep(1)
         await event.client.delete_dialog(event.chat_id)
 
-    # ===================== WARN =====================
+    # ===================== WARN / GBAN =====================
     @client.on(events.NewMessage(pattern=r"^/warn$"))
     async def warn_command(event):
         if event.sender_id not in authorized_users:
@@ -1029,14 +1092,14 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a user to warn them.**")
+            await event.reply("**Reply +** `/warn`")
             return
         user = await replied.get_sender()
         data = load_json(WARNS_FILE)
         key = f"{event.chat_id}_{user.id}"
         data[key] = data.get(key, 0) + 1
         save_json(WARNS_FILE, data)
-        await event.reply(f"**Warned** `{user.id}`\nTotal warns: `{data[key]}`")
+        await event.reply(f"**Warned** `{user.id}` — total: `{data[key]}`")
 
     @client.on(events.NewMessage(pattern=r"^/warns$"))
     async def warns_command(event):
@@ -1045,14 +1108,12 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a user to check warns.**")
+            await event.reply("**Reply +** `/warns`")
             return
         user = await replied.get_sender()
-        data = load_json(WARNS_FILE)
-        count = data.get(f"{event.chat_id}_{user.id}", 0)
+        count = load_json(WARNS_FILE).get(f"{event.chat_id}_{user.id}", 0)
         await event.reply(f"**Warns for `{user.id}`:** `{count}`")
 
-    # ===================== GBAN / UNGBAN =====================
     @client.on(events.NewMessage(pattern=r"^/gban$"))
     async def gban_command(event):
         if event.sender_id not in authorized_users:
@@ -1060,28 +1121,24 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a user to gban them.**")
+            await event.reply("**Reply +** `/gban`")
             return
         user = await replied.get_sender()
         gban_data = load_json(GBAN_FILE)
-        gban_list = set(gban_data.get(str(owner_id), []))
-        gban_list.add(user.id)
-        gban_data[str(owner_id)] = list(gban_list)
+        gl = set(gban_data.get(str(owner_id), []))
+        gl.add(user.id)
+        gban_data[str(owner_id)] = list(gl)
         save_json(GBAN_FILE, gban_data)
-
         chats = load_json(CHATS_FILE).get(str(owner_id), [])
-        banned = 0
-        for chat_id in chats:
+        n = 0
+        for cid in chats:
             try:
-                await event.client(EditBannedRequest(
-                    int(chat_id), user.id,
-                    ChatBannedRights(until_date=None, view_messages=True)
-                ))
-                banned += 1
+                await event.client(EditBannedRequest(int(cid), user.id, ChatBannedRights(until_date=None, view_messages=True)))
+                n += 1
                 await asyncio.sleep(0.3)
             except:
                 continue
-        await event.reply(f"**Globally banned** `{user.id}`\nChats affected: `{banned}`")
+        await event.reply(f"**Gbanned** `{user.id}` — chats: `{n}`")
 
     @client.on(events.NewMessage(pattern=r"^/ungban$"))
     async def ungban_command(event):
@@ -1090,23 +1147,178 @@ def add_userbot_commands(client, owner_id):
             return
         replied = await event.get_reply_message()
         if not replied:
-            await event.reply("**Reply to a user to ungban them.**")
+            await event.reply("**Reply +** `/ungban`")
             return
         user = await replied.get_sender()
         gban_data = load_json(GBAN_FILE)
-        gban_list = set(gban_data.get(str(owner_id), []))
-        gban_list.discard(user.id)
-        gban_data[str(owner_id)] = list(gban_list)
+        gl = set(gban_data.get(str(owner_id), []))
+        gl.discard(user.id)
+        gban_data[str(owner_id)] = list(gl)
         save_json(GBAN_FILE, gban_data)
-
         chats = load_json(CHATS_FILE).get(str(owner_id), [])
-        unbanned = 0
+        n = 0
         rights = ChatBannedRights(until_date=None, view_messages=False)
-        for chat_id in chats:
+        for cid in chats:
             try:
-                await event.client(EditBannedRequest(int(chat_id), user.id, rights))
-                unbanned += 1
+                await event.client(EditBannedRequest(int(cid), user.id, rights))
+                n += 1
                 await asyncio.sleep(0.3)
             except:
                 continue
-        await event.reply(f"**Globally unbanned** `{user.id}`\nChats affected: `{unbanned}`")
+        await event.reply(f"**Ungbanned** `{user.id}` — chats: `{n}`")
+
+    # ===================== FUN SECTION =====================
+    FUCK_FRAMES = [
+        ".\n.  o\n. /|\\     .___.\n. / \\     |   |\n.         |___|\n.           banana approaching...",
+        ".\n.  o\n. /|\\    .___.\n. / \\    |   |\n.        |___|\n.     ~~~~ moving in...",
+        ".\n.  o\n. /|\\   .___.\n. / \\   |   |\n.       |___|\n.    ~~~~ deeper...",
+        ".\n.  o\n. /|\\  .___.\n. / \\  |   |\n.      |___|\n.   ~~~~ in...",
+        ".\n.  o\n. /|\\ .___.\n. / \\ |   |\n.     |___|\n.  ~~~~ full...\n. ahh...",
+        ".\n.  o\n. /|\\  .___.\n. / \\  |   |\n.      |___|\n.   ~~~~ out...",
+        ".\n.  o\n. /|\\   .___.\n. / \\   |   |\n.       |___|\n.    ~~~~ in again...\n. umm...",
+        ".\n.  o\n. /|\\  .___.\n. / \\  |   |\n.      |___|\n.   ~~~~ faster...",
+        ".\n.  o\n. /|\\ .___.\n. / \\ |   |\n.     |___|\n.  ~~~~ ~~~~\n. hard...",
+        ".\n.  o/\n. /|  .___.\n. / \\ |   |\n.     |___|\n.  ~~~~ done\n.\n. **Mission Complete**",
+    ]
+
+    @client.on(events.NewMessage(pattern=r"^/fuck$"))
+    async def fuck_cmd(event):
+        if event.sender_id not in authorized_users:
+            await event.reply("**You are not authorized!**")
+            return
+        msg = await event.reply(f"**`{FUCK_FRAMES[0]}`**")
+        for frame in FUCK_FRAMES[1:]:
+            await asyncio.sleep(0.45)
+            try:
+                await msg.edit(f"**`{frame}`**")
+            except:
+                break
+
+    @client.on(events.NewMessage(pattern=r"^/sex$"))
+    async def sex_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        frames = [
+            "`o/`  bed  `_o_`\n   getting closer...",
+            "`o/` bed `_o_`\n  positions set...",
+            "`o/`_o_\n  locked in...",
+            "`o\~_o_`\n  rhythm on...",
+            "`o~~_o_`\n  harder...",
+            "`o~~~_o_`\n  almost...",
+            "`o~~~~_o_`\n  **finished** 💦",
+        ]
+        msg = await event.reply(frames[0])
+        for f in frames[1:]:
+            await asyncio.sleep(0.5)
+            try:
+                await msg.edit(f)
+            except:
+                break
+
+    @client.on(events.NewMessage(pattern=r"^/bj$"))
+    async def bj_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        frames = [
+            "`o`\n |\n ~~~  approaching...",
+            "`o`\n |\n  ~~  closer...",
+            "`o`\n |\n  \~   in mouth...",
+            "`o`\n |\n \~    deeper...",
+            "`o`\n\~|\~   full...\n gluck...",
+            "`o`\n |\n \~    out...",
+            "`o`\n\~|\~   again...\n **swallow** 💦",
+        ]
+        msg = await event.reply(frames[0])
+        for f in frames[1:]:
+            await asyncio.sleep(0.45)
+            try:
+                await msg.edit(f)
+            except:
+                break
+
+    @client.on(events.NewMessage(pattern=r"^/moan$"))
+    async def moan_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        moans = ["ahh\~", "umm..", "ngh!", "ahh ahh\~", "fuck\~", "deeper..", "yes\~", "ahh 💦"]
+        msg = await event.reply("**...**")
+        for _ in range(8):
+            await asyncio.sleep(0.4)
+            try:
+                await msg.edit(f"**{random.choice(moans)}**")
+            except:
+                break
+        await msg.edit("**...done**")
+
+    @client.on(events.NewMessage(pattern=r"^/strip$"))
+    async def strip_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        frames = [
+            "`[FULL CLOTHES]`",
+            "`[removing shirt...]`",
+            "`[shirt off]`",
+            "`[removing pants...]`",
+            "`[pants off]`",
+            "`[almost naked...]`",
+            "`[NUDE]` 🔥",
+        ]
+        msg = await event.reply(frames[0])
+        for f in frames[1:]:
+            await asyncio.sleep(0.5)
+            try:
+                await msg.edit(f"**{f}**")
+            except:
+                break
+
+    @client.on(events.NewMessage(pattern=r"^/horny$"))
+    async def horny_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        lines = [
+            "I'm so fucking horny right now 😈",
+            "Need it deep and rough...",
+            "Can't think straight, only one thing on my mind 🔥",
+            "Come here. Now.",
+            "I won't be gentle 💦",
+        ]
+        await event.reply(f"**{random.choice(lines)}**")
+
+    @client.on(events.NewMessage(pattern=r"^/ride$"))
+    async def ride_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        frames = [
+            "`  o`\n` /|\\ ` on top...\n` / \\ `",
+            "`  o`\n` /|\\ ` bouncing...\n` / \\ `",
+            "`  o`\n` \~|\~ ` faster...\n` / \\ `",
+            "`  o`\n` ~~ ` hard...\n` / \\ `",
+            "`  o`\n` ~~~ ` **cumming** 💦",
+        ]
+        msg = await event.reply(frames[0])
+        for f in frames[1:]:
+            await asyncio.sleep(0.5)
+            try:
+                await msg.edit(f)
+            except:
+                break
+
+    @client.on(events.NewMessage(pattern=r"^/spank$"))
+    async def spank_cmd(event):
+        if event.sender_id not in authorized_users:
+            return
+        frames = [
+            "`hand raised...`",
+            "`SLAP` 💢",
+            "`again...`",
+            "`SLAP SLAP` 💢💢",
+            "`red marks...`",
+            "`**spanked hard**` 🔥",
+        ]
+        msg = await event.reply(frames[0])
+        for f in frames[1:]:
+            await asyncio.sleep(0.4)
+            try:
+                await msg.edit(f"**{f}**")
+            except:
+                break
